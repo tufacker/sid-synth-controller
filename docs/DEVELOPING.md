@@ -74,11 +74,29 @@ conditional control, and the rendered text rather than object coordinates
    cd dist && zip -rX SID-SYNTH-Controller-v<version>.zip "SID SYNTH Controller" -x '*.DS_Store'
    ```
 
+   Then make the single-file (frozen) device, which needs Live: copy the whole
+   `dist/SID SYNTH Controller` folder to `dist/frozen/`, load
+   `dist/frozen/SID SYNTH Controller.amxd` on a MIDI track (drop it on Live's
+   icon), right-click its title bar > Edit in Max, press Freeze (the snowflake
+   in the editor's bottom toolbar; the console lists `sid_ui_logic.js`,
+   `sid_banks.js` and the five icons, then "freeze complete"), save (Cmd+S) and
+   close the editor. Check it: the file's version label, then load a copy from an
+   otherwise empty folder and confirm the bank menu lists the banks. A frozen
+   device unpacks its scripts into Max's temporary folder when it loads, so it
+   needs no files beside it.
+
 4. Commit, tag `v<version>` and push the branch and the tag.
 5. Create the GitHub release on that tag with the zip attached:
 
    ```sh
-   gh release create v<version> "dist/SID-SYNTH-Controller-v<version>.zip" --verify-tag --title "SID SYNTH Controller <version>" --notes-file <notes.md>
+   gh release create v<version> "dist/SID-SYNTH-Controller-v<version>.zip" "dist/SID-SYNTH-Controller-v<version>-frozen.zip" --verify-tag --title "SID SYNTH Controller <version>" --notes-file <notes.md>
+   ```
+
+   The frozen device goes up zipped so it keeps its name: GitHub turns spaces in
+   asset names into dots, and the file name is the device's name in Live.
+
+   ```sh
+   cd dist/frozen && zip -X ../SID-SYNTH-Controller-v<version>-frozen.zip "SID SYNTH Controller.amxd"
    ```
 
    The v1.0.0 release notes are a model: highlights, the three install steps,
@@ -88,9 +106,9 @@ conditional control, and the rendered text rather than object coordinates
    (signed in as Tufacker, **Manage Device Details** on the device page): the
    version, the Live and Max versions used, and the description if features
    changed. Its download link points at the GitHub `releases/latest` page, so it
-   needs no change. maxforlive.com can't host the device as built (not frozen):
-   it takes only single `.amxd` files, and zips there may not contain `.js` or
-   `.svg` files.
+   needs no change. maxforlive.com takes only single `.amxd` files (zips there
+   may not contain `.js` or `.svg`), so only the frozen device can be uploaded
+   there.
 
 Versions: a change to the device (`src/`) is a new version. Documentation-only
 changes need no new release, but a new zip picks them up.

@@ -40,6 +40,11 @@ maxforlive.com hosts only single `.amxd` files.
 3. Drag **SID SYNTH Controller** from there onto a MIDI track whose MIDI To
    reaches your C64's MIDI interface.
 
+From v1.0.2 each release also has a single-file version,
+`SID-SYNTH-Controller-v<version>-frozen.zip`: one frozen `.amxd` with the
+scripts and icons inside it. The [user guide](docs/USER_GUIDE.md#install)
+explains it.
+
 Don't load the `.amxd` straight from Downloads: dropped on a track or on Live's
 icon, it runs from where it sits and Live copies nothing, so the device breaks
 if that folder moves. The [user guide](docs/USER_GUIDE.md)

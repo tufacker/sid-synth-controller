@@ -35,6 +35,14 @@ Loading the `.amxd` directly from Finder, or by dropping it on Live's icon, runs
 it from wherever it is without copying anything; if that folder is later moved
 or deleted, sets that use the device lose its scripts.
 
+**Single-file version.** From v1.0.2 each release also has
+`SID-SYNTH-Controller-v<version>-frozen.zip`, holding only
+`SID SYNTH Controller.amxd` with its scripts and icons frozen inside it, so it
+needs no other files. It works the same as the folder version. Keep the `.amxd`
+somewhere it will stay, for example in your User Library under
+`Presets/MIDI Effects/Max MIDI Effect`, and load it from there. Your banks are
+used the same way.
+
 To update, replace the files inside the installed `SID SYNTH Controller` folder
 with the new release's (right-click it in Live's browser and choose Show in
 Finder). The folder name carries no version, so Live Sets that use the device
