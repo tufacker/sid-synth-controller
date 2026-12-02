@@ -4,6 +4,10 @@ SID SYNTH Controller: a Max for Live MIDI effect for LukHash's SID SYNTH on the
 C64. Start with `README.md`, then `docs/ARCHITECTURE.md` and
 `docs/DEVELOPING.md`. If a private `CLAUDE_HANDOFF.md` exists in this folder,
 read it first: it has the maintainer's standing rules and the current state.
+If a private `CLAUDE_PLAYBOOK.md` exists, read it before testing in Live,
+releasing, or editing the maxforlive.com listing: it is the maintainer's
+step-by-step test and publishing routine, with helper scripts in
+`tools/private/`.
 
 ## Working rules
 
