@@ -2,6 +2,11 @@
 
 Changes by version, newest first. The rules for keeping it are in `docs/DEVELOPING.md` ("Keeping the changelog").
 
+## Unreleased
+
+- **Fixed: Pressure's Amount lights up when it gets a target.** On the EXPR page, choosing a Pressure target left its Amount box dimmed (and the EXPR page dot off when Pressure was the only source) until the device was reloaded; the Amount itself always worked. The panel logic received the Pressure target as `press`, the same word as its button flashes, and treated it as a button press. It is now sent as `pressure`, and `npm run verify` fails if a state ever reaches the panel logic as `press` or twice under one word. Present since the EXPR page (v0.19).
+- **Verified:** `npm run check` (the new check fails on the v1.0.2 build). In Live 12.4 with a test build: Pressure → PWM Width brightens its Amount and the EXPR dot at once; back to OFF dims both. MIDI output unchanged.
+
 ## v1.0.2 — current
 
 Two fixes for reopened Live Sets, and the device as a single frozen `.amxd` as well as the usual folder. Checked in Live 12; the MIDI sent is unchanged, so not rechecked on the C64.

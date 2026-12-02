@@ -16,7 +16,7 @@ autowatch = 1;
 inlets = 1;
 outlets = 0;
 
-var S = { mode:1, ringm:0, pwm:0, vib:0, trem:0, fenv:0, motion:0, ftype:0, vel:0, press:0, page:0, porta:0, len:8, playhead:-1, wheel:0, bend:0, key:0, velenv:0 };
+var S = { mode:1, ringm:0, pwm:0, vib:0, trem:0, fenv:0, motion:0, ftype:0, vel:0, pressure:0, page:0, porta:0, len:8, playhead:-1, wheel:0, bend:0, key:0, velenv:0 };
 var STEPS = 16; // Step Mod steps
 var savedWave = null;
 // Controls report their values while the device loads; those are not edits.
@@ -79,7 +79,7 @@ function conditions() {
         motionOff:!S.motion,
         filterOff:S.ftype === 0,
         velIdle:S.vel === 0,
-        pressIdle:S.press === 0,
+        pressIdle:S.pressure === 0,
         wheelNative:S.wheel === 0,
         bendIdle:S.bend === 0,
         keyIdle:S.key === 0
@@ -134,7 +134,7 @@ function apply() {
 var DOTS = ['dot_fenv','dot_motion','dot_expression'];
 function paintDots() {
     var active = [!!S.fenv, !!S.motion,
-        (S.vel > 0) || (S.press > 0) || (S.wheel > 0) || (S.bend > 0) || (S.key > 0) || (S.velenv > 0)], i, o, c, name;
+        (S.vel > 0) || (S.pressure > 0) || (S.wheel > 0) || (S.bend > 0) || (S.key > 0) || (S.velenv > 0)], i, o, c, name;
     for (i = 0; i < DOTS.length; i++) {
         o = obj(DOTS[i]); if (!o) continue;
         if (S.page === i) name = active[i] ? 'onText' : 'dotOffOnAccent';
@@ -270,7 +270,7 @@ function bang() {
     S.motion = read('sid_motion_on', S.motion);
     S.ftype = read('sid_filter_type', S.ftype);
     S.vel = read('sid_velocity_target', S.vel);
-    S.press = read('sid_pressure_target', S.press);
+    S.pressure = read('sid_pressure_target', S.pressure);
     S.page = read('sid_m4l_page', S.page);
     S.porta = read('sid_mode_porta', S.porta);
     S.len = read('sid_motion_length', S.len);

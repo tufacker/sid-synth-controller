@@ -536,8 +536,10 @@ connect(nameDialog, 1, dialogCancel, 0); connect(dialogCancel, 0, controller, 0)
 // ---------------------------------------------------------------------------
 // Outlet 1: control values, set silently on each control and its displays.
 const uiLogic = P.newobj('js sid_ui_logic.js', 1, [], [660, 270, 118, 20]);
+// State words for sid_ui_logic.js. Never 'press': that word is the button flash
+// ("press <button>"), and a state sent as press was taken for one (v1.0.2 and earlier).
 const UI_LOGIC_KEYS = {playmode: 'mode', ring: 'ringm', pwmon: 'pwm', vibon: 'vib', tremon: 'trem', fenvon: 'fenv', motionon: 'motion',
-  filtermode: 'ftype', veltarget: 'vel', presstarget: 'press', porta: 'porta', motionlength: 'len',
+  filtermode: 'ftype', veltarget: 'vel', presstarget: 'pressure', porta: 'porta', motionlength: 'len',
   wheeltarget: 'wheel', bendtarget: 'bend', keytarget: 'key', velenv: 'velenv'};
 const uiLogicPrefix = {};
 Object.entries(UI_LOGIC_KEYS).forEach(([key, word], i) => {

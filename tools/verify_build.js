@@ -27,8 +27,23 @@ const amxd = fs.readFileSync(path.join(DIR, `${NAME}.amxd`));
 if (amxd.subarray(0, 4).toString() !== 'ampf') fail('the .amxd header is wrong');
 if (/\/Users\/|\/home\/|[A-Z]:\\\\/.test(amxd.toString('utf8'))) fail('the .amxd contains an absolute file path');
 
-const boxes = JSON.parse(fs.readFileSync(path.join(DIR, `${NAME}.maxpat`), 'utf8')).patcher.boxes.map(entry => entry.box);
+const patch = JSON.parse(fs.readFileSync(path.join(DIR, `${NAME}.maxpat`), 'utf8')).patcher;
+const boxes = patch.boxes.map(entry => entry.box);
 const byName = name => boxes.find(box => box.varname === name);
+
+// Messages into the panel logic: each state word is used once, and "press" is
+// only ever the button flash ("press <button>"). A state sent as plain "press"
+// was taken for a button press, so the Pressure Amount never updated.
+const uiLogicBox = boxes.find(box => box.text === 'js sid_ui_logic.js');
+if (uiLogicBox) {
+  const words = patch.lines.map(entry => entry.patchline).filter(line => line.destination[0] === uiLogicBox.id)
+    .map(line => boxes.find(box => box.id === line.source[0]))
+    .filter(box => box && /^prepend /.test(box.text || '')).map(box => box.text.split(' ').slice(1));
+  const states = words.filter(w => w.length === 1).map(w => w[0]);
+  if (states.includes('press')) fail('a state reaches sid_ui_logic.js as "press", the button-flash message');
+  const repeated = states.filter((w, i) => states.indexOf(w) !== i);
+  if (repeated.length) fail(`state words sent to sid_ui_logic.js twice: ${[...new Set(repeated)].join(', ')}`);
+}
 
 // The controller script parses, and the scripts it relies on are referenced.
 const controller = boxes.find(box => box.maxclass === 'v8.codebox');
