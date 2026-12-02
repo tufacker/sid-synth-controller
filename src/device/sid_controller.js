@@ -243,13 +243,20 @@ function stateToRecord(previous) {
   record[16] = state.vibon ? 1 : 0; record[17] = clamp(state.vibfreq, 0, 31);
   record[18] = clamp(state.vibrate, 1, 32); record[19] = clamp(state.vibtype, 0, 3) | (state.vibretrig ? 4 : 0);
   record[20] = clamp(state.vibdelay, 0, 31);
-  record[21] = 0; record[22] = 0; record[23] = 0;
-  if (state.playmode === 0) record[21] = 3;
-  else if (state.playmode === 1) record[21] = 1;
-  else if (state.playmode === 2) record[21] = 2;
-  else if (state.playmode === 3) record[21] = 4;
-  else if (state.playmode === 5) record[22] = 1;
-  else if (state.playmode === 6) { record[21] = 3; record[23] = 1; }
+  // Play mode, bytes 21-23. SID SYNTH keeps the OCT+ flag (byte 22) set in
+  // other modes too (37 factory sounds, e.g. POLY stored as 1,1,0), so the
+  // slot's own bytes are kept while they still give the panel's mode; only a
+  // changed mode is written afresh. Rewriting them made a reopened set show
+  // EDITED for those sounds and changed the byte on STORE.
+  if (recordPlayMode(record) !== state.playmode) {
+    record[21] = 0; record[22] = 0; record[23] = 0;
+    if (state.playmode === 0) record[21] = 3;
+    else if (state.playmode === 1) record[21] = 1;
+    else if (state.playmode === 2) record[21] = 2;
+    else if (state.playmode === 3) record[21] = 4;
+    else if (state.playmode === 5) record[22] = 1;
+    else if (state.playmode === 6) { record[21] = 3; record[23] = 1; }
+  }
   // record[24] has no CC destination; the slot's own byte is kept.
   record[25] = clamp(state.arpspeed, 1, 31); record[26] = clamp(state.arpdir, 0, 2);
   record[27] = state.ring ? 1 : 0; record[28] = state.sync ? 1 : 0; record[29] = state.click ? 1 : 0;

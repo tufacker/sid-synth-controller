@@ -69,6 +69,33 @@ module.exports = {
     assert.strictEqual(device.last('status'), 'Sent 14 P1 SND 14 to C64');
   },
 
+  'a slot that keeps the OCT+ flag in POLY reopens unedited and stores it unchanged'() {
+    // Factory sounds can hold play-mode bytes 1,1,0: POLY, with SID SYNTH's OCT+ flag (byte 22) kept.
+    const folder = FOLDER();
+    const bytes = Buffer.from(folder.PRESETS1, 'hex');
+    bytes[2 + 1 * 35 + 22] = 1;
+    folder.PRESETS1 = bytes.toString('hex');
+    const reference = createController(folder);
+    restoreDevice(reference, {stored: 0, preset: 2});
+    assert.strictEqual(reference.api.state().playmode, 1, 'still POLY');
+    const stored = Object.assign({}, reference.api.state());
+    const wave = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 1, 1, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 0]][stored.wave];
+    const params = Object.assign({}, stored); delete params.wave; delete params.vibwheel;
+    const device = createController(folder);
+    restoreDevice(device, {params, wave, bank: 6, bankName: 'PRESETS1', preset: 2});
+    assert.strictEqual(device.ui('edited').length, 0, 'not marked EDITED');
+    device.api.SAVEPATCH(); device.flush();
+    device.api.SAVEPATCH(); device.flush();
+    let saved = Buffer.from(device.files.PRESETS1, 'hex');
+    assert.deepStrictEqual([...saved.subarray(2 + 35 + 21, 2 + 35 + 24)], [1, 1, 0], 'STORE keeps the flag');
+    assert.ok(saved.equals(bytes), 'STORE of an unchanged sound leaves the bank as it was');
+    device.api.set('playmode', 2);
+    device.api.SAVEPATCH(); device.flush();
+    device.api.SAVEPATCH(); device.flush();
+    saved = Buffer.from(device.files.PRESETS1, 'hex');
+    assert.deepStrictEqual([...saved.subarray(2 + 35 + 21, 2 + 35 + 24)], [2, 0, 0], 'a changed mode is written as before');
+  },
+
   'a set from before v0.25 on factory bank 3 finds PRESETS3'() {
     const device = createController(FOLDER());
     restoreDevice(device, {bank: 3, preset: 2, bankName: ''});

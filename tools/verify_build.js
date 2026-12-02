@@ -48,6 +48,14 @@ const parameters = boxes
       invisible: v.parameter_invisible, unitstyle: v.parameter_unitstyle, varname: box.varname};
   })
   .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+// An object box (pattr...) is a Live parameter only with saved_object_attributes.parameter_enable;
+// Max ignores the top-level flag on a newobj, and Live then stores nothing for it.
+for (const box of boxes) {
+  if (box.maxclass === 'newobj' && box.parameter_enable &&
+      !(box.saved_object_attributes && box.saved_object_attributes.parameter_enable === 1)) {
+    fail(`${box.varname || box.text} is not a Live parameter: set saved_object_attributes.parameter_enable`);
+  }
+}
 const orders = parameters.map(p => p.order);
 if (new Set(orders).size !== orders.length) fail('two parameters share an order number');
 if (process.argv.includes('--lock')) {

@@ -4,11 +4,27 @@ Changes by version, newest first. The rules for keeping it are in `docs/DEVELOPI
 
 ## Unreleased
 
-Documentation only; the device is unchanged.
+### Fixed
 
+- **A reopened Live Set comes back on its own bank.** Live never stored the bank's name with the set, so reopening a set whose device used any bank but PRESETS1 fell back to PRESETS1: the sound and slot number were right and reached the C64, but the panel showed PRESETS1's patch name for that slot, marked EDITED, and SAVE pointed at PRESETS1. The Stored Only `User Bank Name` parameter (`pattr sid_user_bank`) had its parameter flag only at the top level of the box, which Max ignores for an object box, so it was never a Live parameter; it now sets `saved_object_attributes.parameter_enable`. Present since banks became files (v0.25); found while testing a frozen build. `npm run verify` now fails if an object-box parameter lacks the flag.
+- **Factory sounds no longer show EDITED when a set is reopened, and STORE keeps their play-mode bytes.** SID SYNTH keeps its OCT+ flag (`.SLO` byte 22) set in other play modes too: 37 of the 270 factory sounds hold it, for example POLY stored as 1, 1, 0. The device rewrote bytes 21-23 from the panel's play mode, clearing that flag, so a reopened set on one of those sounds compared as different and showed EDITED, and STORE changed the byte. `stateToRecord` now keeps the slot's own bytes 21-23 while they still give the panel's play mode, and writes them afresh only when the mode changed (as before). Every slot of PRESETS1-5 now loads and stores back byte for byte.
+
+### Compatibility
+
+- **Sets saved with v1.0.1 or earlier** hold no bank name, so they still open on PRESETS1 (the first bank) with their own sound; choose the bank again and save the set once. No parameter is added, renamed or reordered.
+- **Banks:** storing an unchanged factory sound now leaves its slot exactly as it was. Slots already saved from Live with the OCT+ flag cleared stay as they are; whether the C64 does anything with the flag outside OCT/OCT+ is not known. The MIDI sent is unchanged (the session recording is identical).
+
+### Documentation and packaging
+
+- **Bank format:** `docs/PRESET_FORMAT.md` notes that byte 22 (OCT+) is kept, and names the functions that read and write records (`applyRecord`, `stateToRecord`) instead of an old name.
 - **Listed on maxforlive.com.** The README links to the device's page in the maxforlive.com library and explains that its download leads to the latest GitHub release: maxforlive.com hosts only single `.amxd` files, and the device is a folder (the `.amxd` with its scripts and icons). The README's download step now links to the latest release. The listing was still waiting for maxforlive.com's approval when this was added.
 - **Release steps include the listing.** `docs/DEVELOPING.md` "Releasing" has a step for updating the maxforlive.com listing (version, Live and Max versions, description). Its download link points at `releases/latest` and needs no change.
-- **Verified:** the device page opens in a signed-in browser and shows the listing as submitted; not yet checked signed out, since it isn't public until approved.
+
+### Verified
+
+- **Bank name:** `npm run check` (build, parameter check with the new parameter-flag check, which fails on the v1.0.1 build, 39 tests). In Live 12.4: a test build on PRESETS3 / 02 LASTNINJ, saved, stores `"User Bank Name": ["PRESETS3"]` in the set (v1.0.1 in the same set stored only Panel Stored); after quitting and reopening Live it came back on PRESETS3 / 02 LASTNINJ. Not checked with the C64 (the MIDI sent is unchanged).
+- **Play-mode bytes:** a new test (a POLY slot with the OCT+ flag reopens without EDITED, STORE of it leaves the bank unchanged, a changed mode is written as before) fails on the old code and passes; every slot of PRESETS1-5 and a user bank survives load and store byte for byte (offline, against the real files). In Live 12.4: PRESETS3 / 02 LASTNINJ (byte 22 set in POLY) saved and reopened after a Live restart without EDITED (with only the bank-name fix it showed EDITED). The bank files were unchanged afterwards.
+- **maxforlive.com listing:** the device page opens in a signed-in browser and shows the listing as submitted; not yet checked signed out, since it isn't public until approved.
 
 ## v1.0.1 — current
 

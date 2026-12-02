@@ -487,7 +487,12 @@ const presetBank = add({maxclass: 'live.numbox', numinlets: 1, numoutlets: 2, ou
 const presetSlot = add({maxclass: 'live.numbox', numinlets: 1, numoutlets: 2, outlettype: ['', 'float'], parameter_enable: 1,
   patching_rect: [500, 300, 38, 19], hidden: 1, varname: 'factory_preset',
   saved_attribute_attributes: liveAttrs('Preset Slot', 'PRESET', 1, 54, 1, 0, null, 101)});
+// An object box (newobj) is a Live parameter only when saved_object_attributes
+// says so; Max ignores a top-level parameter_enable there (it is enough for the
+// live.* objects). Without it, Live never stored the bank name (v1.0.1 and
+// earlier), and a reopened set fell back to the first bank.
 const userBankName = P.newobj('pattr sid_user_bank', 1, ['', '', ''], [1110, 400, 120, 20], {parameter_enable: 1, varname: 'sid_user_bank',
+  saved_object_attributes: {parameter_enable: 1, parameter_mappable: 0},
   saved_attribute_attributes: {valueof: {parameter_longname: 'User Bank Name', parameter_shortname: 'User Bank', parameter_type: 3,
     parameter_invisible: 1, parameter_initial_enable: 0, parameter_order: 203}}});
 const panelStoredAttrs = liveAttrs('Panel Stored', 'STORED', 0, 1, 0, 0, null, 220, 'Set once the device has loaded, so a reopened Live Set keeps its panel.');

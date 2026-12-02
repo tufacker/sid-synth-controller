@@ -42,7 +42,7 @@ Each slot name is nine bytes. The current encoder:
 
 ## Sound record
 
-The 35-byte record mapping recovered from the supplied banks and editor behavior is implemented in `stateToRecord()` and `applyFactoryRecord()` inside the generator's embedded controller extension.
+The 35-byte record mapping recovered from the supplied banks and editor behavior is implemented in `applyRecord()` and `stateToRecord()` in `src/device/sid_controller.js`.
 
 | Byte | Meaning |
 | ---: | --- |
@@ -64,7 +64,7 @@ The 35-byte record mapping recovered from the supplied banks and editor behavior
 | 18 | Vibrato Rate |
 | 19 | Vibrato Type in low bits; Retrig flag in bit 2 |
 | 20 | Vibrato Delay |
-| 21–23 | Native play-mode flags used to reconstruct seven UI modes |
+| 21–23 | Native play-mode flags used to reconstruct seven UI modes; byte 22 (OCT+) is often set in other modes too, and the device keeps the slot's bytes unless the play mode changed |
 | 24 | Undocumented/preserved from the previous record |
 | 25 | ARP Speed |
 | 26 | ARP Direction |
