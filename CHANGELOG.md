@@ -2,12 +2,24 @@
 
 Changes by version, newest first. The rules for keeping it are in `docs/DEVELOPING.md` ("Keeping the changelog").
 
-## Unreleased
+## v1.0.3 — current
 
-- **Fixed: Pressure's Amount lights up when it gets a target.** On the EXPR page, choosing a Pressure target left its Amount box dimmed (and the EXPR page dot off when Pressure was the only source) until the device was reloaded; the Amount itself always worked. The panel logic received the Pressure target as `press`, the same word as its button flashes, and treated it as a button press. It is now sent as `pressure`, and `npm run verify` fails if a state ever reaches the panel logic as `press` or twice under one word. Present since the EXPR page (v0.19).
-- **Verified:** `npm run check` (the new check fails on the v1.0.2 build). In Live 12.4 with a test build: Pressure → PWM Width brightens its Amount and the EXPR dot at once; back to OFF dims both. MIDI output unchanged.
+One display fix on the EXPR page. Released as the folder and as the frozen single-file device, as since v1.0.2. Nothing else changes: same parameters, banks and MIDI.
 
-## v1.0.2 — current
+### Fixed
+
+- **Pressure's Amount lights up when it gets a target.** On the EXPR page, choosing a Pressure target left its Amount box dimmed (and the EXPR page dot off when Pressure was the only source) until the device was reloaded; the Amount itself always worked. The panel logic received the Pressure target as `press`, the same word as its button flashes, and treated it as a button press. It is now sent as `pressure`, and `npm run verify` fails if a state ever reaches the panel logic as `press` or twice under one word. Present since the EXPR page (v0.19).
+
+### Documentation and packaging
+
+- **Release steps:** the frozen device is staged in a new `dist/frozen-v<version>/` folder each time, because Live caches devices by path.
+
+### Verified
+
+- `npm run check` (the new check fails on the v1.0.2 build). In Live 12.4 with a test build: Pressure → PWM Width brightens its Amount and the EXPR dot at once; back to OFF dims both. MIDI output unchanged.
+- **Release build:** `npm run check` on v1.0.3 (83 parameters, 40 tests). The frozen device was made from that exact build: its patcher reads v1.0.3 and carries the fixes from v1.0.2 and this one, all seven files are embedded, and loaded from an otherwise empty folder it listed the banks and lit Pressure's Amount on choosing a target. The bank files were unchanged.
+
+## v1.0.2
 
 Two fixes for reopened Live Sets, and the device as a single frozen `.amxd` as well as the usual folder. Checked in Live 12; the MIDI sent is unchanged, so not rechecked on the C64.
 

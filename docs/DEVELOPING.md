@@ -75,8 +75,9 @@ conditional control, and the rendered text rather than object coordinates
    ```
 
    Then make the single-file (frozen) device, which needs Live: copy the whole
-   `dist/SID SYNTH Controller` folder to `dist/frozen/`, load
-   `dist/frozen/SID SYNTH Controller.amxd` on a MIDI track (drop it on Live's
+   `dist/SID SYNTH Controller` folder to `dist/frozen-v<version>/` (a new
+   folder each time: Live caches devices by path), load its
+   `SID SYNTH Controller.amxd` on a MIDI track (drop it on Live's
    icon), right-click its title bar > Edit in Max, press Freeze (the snowflake
    in the editor's bottom toolbar; the console lists `sid_ui_logic.js`,
    `sid_banks.js` and the five icons, then "freeze complete"), save (Cmd+S) and
@@ -96,7 +97,7 @@ conditional control, and the rendered text rather than object coordinates
    asset names into dots, and the file name is the device's name in Live.
 
    ```sh
-   cd dist/frozen && zip -X ../SID-SYNTH-Controller-v<version>-frozen.zip "SID SYNTH Controller.amxd"
+   cd dist/frozen-v<version> && zip -X ../SID-SYNTH-Controller-v<version>-frozen.zip "SID SYNTH Controller.amxd"
    ```
 
    The v1.0.0 release notes are a model: highlights, the three install steps,
