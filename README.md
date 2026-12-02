@@ -23,7 +23,14 @@ its manual, from LukHash.
 
 ## Using it
 
-1. Download a release and unzip it. You get one folder, `SID SYNTH Controller`.
+The device is also in the maxforlive.com library:
+[SID SYNTH Controller on maxforlive.com](https://maxforlive.com/library/device/17594/sid-synth-controller).
+Its download link brings you back to the latest release here, because the device
+is a folder of files (the `.amxd` with the scripts and icons it needs) and
+maxforlive.com hosts only single `.amxd` files.
+
+1. Download the [latest release](https://github.com/tufacker/sid-synth-controller/releases/latest)
+   and unzip it. You get one folder, `SID SYNTH Controller`.
 2. Install it into your Live User Library from Live's browser: select **User
    Library** in the browser's sidebar, open `Presets` › `MIDI Effects`, and drag
    the whole `SID SYNTH Controller` folder from Finder (or Explorer) onto the

@@ -2,6 +2,14 @@
 
 Changes by version, newest first. The rules for keeping it are in `docs/DEVELOPING.md` ("Keeping the changelog").
 
+## Unreleased
+
+Documentation only; the device is unchanged.
+
+- **Listed on maxforlive.com.** The README links to the device's page in the maxforlive.com library and explains that its download leads to the latest GitHub release: maxforlive.com hosts only single `.amxd` files, and the device is a folder (the `.amxd` with its scripts and icons). The README's download step now links to the latest release. The listing was still waiting for maxforlive.com's approval when this was added.
+- **Release steps include the listing.** `docs/DEVELOPING.md` "Releasing" has a step for updating the maxforlive.com listing (version, Live and Max versions, description). Its download link points at `releases/latest` and needs no change.
+- **Verified:** the device page opens in a signed-in browser and shows the listing as submitted; not yet checked signed out, since it isn't public until approved.
+
 ## v1.0.1 — current
 
 The fixes from LukHash's review of v1.0.0, Step Mod locked to the beat, and 16 Step Mod steps. Every change below was checked in Live 12 and on the C64.

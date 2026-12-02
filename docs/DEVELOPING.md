@@ -84,6 +84,14 @@ conditional control, and the rendered text rather than object coordinates
    The v1.0.0 release notes are a model: highlights, the three install steps,
    where SID SYNTH's banks come from, requirements.
 
+6. Update the [maxforlive.com listing](https://maxforlive.com/library/device/17594/sid-synth-controller)
+   (signed in as Tufacker, **Manage Device Details** on the device page): the
+   version, the Live and Max versions used, and the description if features
+   changed. Its download link points at the GitHub `releases/latest` page, so it
+   needs no change. maxforlive.com can't host the device as built (not frozen):
+   it takes only single `.amxd` files, and zips there may not contain `.js` or
+   `.svg` files.
+
 Versions: a change to the device (`src/`) is a new version. Documentation-only
 changes need no new release, but a new zip picks them up.
 
